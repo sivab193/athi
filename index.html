@@ -22,9 +22,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
     background: var(--cream);
     color: var(--ink);
@@ -81,7 +79,6 @@
       radial-gradient(ellipse 40% 60% at 10% 80%, rgba(184,133,42,0.08) 0%, transparent 60%);
     pointer-events: none;
   }
-  /* Decorative botanical line art */
   .hero::after {
     content: '';
     position: absolute; right: 0; top: 0; bottom: 0; width: 50%;
@@ -97,15 +94,12 @@
   }
 
   .hero-text { position: relative; z-index: 2; }
-
   .hero-eyebrow {
     font-size: 0.75rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--gold-light);
     margin-bottom: 1.2rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
   }
   .hero-name {
     font-family: 'Playfair Display', serif;
@@ -114,8 +108,6 @@
     line-height: 1.1;
     font-weight: 700;
     margin-bottom: 0.6rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.35s forwards;
   }
   .hero-name em {
     display: block;
@@ -133,13 +125,9 @@
     margin: 1.5rem 0 2.5rem;
     font-weight: 300;
     font-style: italic;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.5s forwards;
   }
   .hero-badges {
     display: flex; flex-wrap: wrap; gap: 0.6rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.65s forwards;
   }
   .badge {
     display: inline-flex; align-items: center; gap: 0.4rem;
@@ -206,7 +194,6 @@
     text-align: center;
     width: 100%;
   }
-  /* Floating years badge */
   .years-float {
     position: absolute;
     top: 8%; right: -4%;
@@ -285,6 +272,30 @@
     font-size: 1.02rem;
   }
   .about-body p:last-child { margin-bottom: 0; }
+  .about-detail-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .about-detail-section h3 {
+    margin-bottom: 0.75rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--deep-teal);
+  }
+  .about-detail-section ul {
+    list-style: disc inside;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .about-detail-section li {
+    margin-bottom: 0.8rem;
+    font-size: 0.96rem;
+  }
+  .about-detail-section strong {
+    color: var(--deep-teal);
+  }
   .highlight-quote {
     border-left: 3px solid var(--teal-light);
     padding: 1rem 1.4rem;
@@ -439,6 +450,12 @@
     margin-top: 0.2rem;
     font-style: italic;
   }
+  .talk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
   .talk-tag {
     font-size: 0.7rem;
     letter-spacing: 0.08em;
@@ -448,6 +465,40 @@
     background: rgba(42,107,99,0.1);
     color: var(--teal);
     white-space: nowrap;
+  }
+  .talk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .talk-video-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    color: var(--teal);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .talk-video-link:hover {
+    background: rgba(42,107,99,0.14);
+    transform: translateY(-1px);
+  }
+  .talk-video-link .youtube-icon {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .footer-note a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
   }
   .talks-cta {
     margin-top: 2rem;
@@ -491,7 +542,6 @@
     font-size: 0.95rem;
     color: rgba(255,255,255,0.75);
   }
-  /* Map placeholder */
   .map-placeholder {
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 4px;
@@ -504,8 +554,6 @@
     font-size: 0.8rem;
     letter-spacing: 0.08em;
   }
-
-  /* Invite to speak card */
   .speak-card {
     background: rgba(184,133,42,0.12);
     border: 1px solid rgba(184,133,42,0.3);
@@ -539,7 +587,6 @@
   }
   .btn-speak:hover { background: var(--gold-light); }
 
-  /* ── FOOTER ── */
   footer {
     background: #0d2c29;
     padding: 2rem 8vw;
@@ -557,13 +604,15 @@
     font-style: italic;
   }
 
-  /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
+    section { padding: 70px 5vw; }
     .hero { grid-template-columns: 1fr; padding: 90px 6vw 50px; }
     .hero-portrait { display: none; }
     #about { grid-template-columns: 1fr; }
-    .talk-item { grid-template-columns: 1fr; gap: 0.4rem; }
-    .talk-tag { display: none; }
+    .about-detail-section { grid-template-columns: 1fr; }
+    .talk-item { grid-template-columns: 1fr; gap: 0.8rem; }
+    .talk-actions { justify-content: flex-start; }
+    .talk-tag { display: inline-flex; }
     #contact { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
     nav { padding: 0 4vw; }
@@ -579,6 +628,7 @@
   <div class="nav-brand">Dr. P. Advaitham</div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#profile">Profile</a></li>
     <li><a href="#expertise">Expertise</a></li>
     <li><a href="#tips">Health Tips</a></li>
     <li><a href="#talks">Talks</a></li>
@@ -595,11 +645,7 @@
       <em>M.B.B.S., M.D., D.M. (Gastroenterology)</em>
     </h1>
     <p class="hero-tagline">A lifetime of healing, now devoted to educating communities on the gift of digestive health.</p>
-    <div class="hero-badges">
-      <span class="badge"><span class="badge-dot"></span>Gastroenterology</span>
-      <span class="badge"><span class="badge-dot"></span>Public Health Talks</span>
-      <span class="badge"><span class="badge-dot"></span>Madurai, Tamil Nadu</span>
-    </div>
+    <div class="hero-badges" id="heroBadges"></div>
   </div>
   <div class="hero-portrait">
     <div class="portrait-ring">
@@ -636,11 +682,9 @@
     </div>
   </div>
   <div class="about-body">
-    <p>Dr. P. Advaitham is a retired consultant gastroenterologist who served the people of Madurai and the wider Tamil Nadu region with distinction across a distinguished medical career. A specialist in diseases of the digestive system — from the oesophagus and stomach to the liver, pancreas, and intestines — he is widely respected for his clinical acumen and patient-centred approach.</p>
+    <p>Dr. P. Advaitham is a retired consultant gastroenterologist who served the people of Madurai and the wider Tamil Nadu region with distinction across a distinguished medical career. He was also Professor of Medical Gastroenterology at Sri Ramachandra Medical College, Chennai. A specialist in diseases of the digestive system — from the oesophagus and stomach to the liver, pancreas, and intestines — he is widely respected for his clinical acumen and patient-centred approach.</p>
 
-    <div class="highlight-quote">
-      "Good health begins in the gut — and that wisdom is as ancient as the food on our plates."
-    </div>
+
 
     <p>Since retirement, Dr. Advaitham has channelled decades of expertise into community service, delivering talks and health education sessions for patients, students, and public organisations. His aim is simple: to demystify digestive health and empower everyday people to make choices that protect their wellbeing.</p>
 
@@ -652,43 +696,20 @@
   </div>
 </section>
 
+<!-- PROFILE -->
+<section id="profile">
+  <p class="section-label">Professional Profile</p>
+  <h2 class="section-title">Education & Experience</h2>
+  <div class="rule"></div>
+  <div id="aboutDetails"></div>
+</section>
+
 <!-- EXPERTISE -->
 <section id="expertise">
   <p class="section-label">Clinical Specialisation</p>
   <h2 class="section-title" style="color:var(--warm-white);">Areas of Expertise</h2>
   <div class="rule" style="background: linear-gradient(90deg, var(--gold-light), transparent);"></div>
-  <div class="expertise-grid">
-    <div class="expertise-card">
-      <span class="expertise-icon">🔬</span>
-      <h3>Diagnostic Endoscopy</h3>
-      <p>Upper GI endoscopy, colonoscopy, and related procedures for accurate diagnosis of digestive conditions.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">🫀</span>
-      <h3>Liver & Hepatology</h3>
-      <p>Diagnosis and management of hepatitis, fatty liver disease, cirrhosis, and other liver disorders.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">🧬</span>
-      <h3>Inflammatory Bowel Disease</h3>
-      <p>Comprehensive care for Crohn's disease, ulcerative colitis, and related chronic conditions.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">🩺</span>
-      <h3>Peptic Ulcer Disease</h3>
-      <p>Treatment of stomach and duodenal ulcers including H. pylori eradication and long-term management.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⚕️</span>
-      <h3>GERD & Acid Reflux</h3>
-      <p>Evidence-based management of gastroesophageal reflux and its complications including Barrett's oesophagus.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">🌿</span>
-      <h3>Preventive Gastroenterology</h3>
-      <p>Screening for colorectal cancer, dietary counselling, and lifestyle guidance for optimal gut health.</p>
-    </div>
-  </div>
+  <div class="expertise-grid" id="expertiseGrid"></div>
 </section>
 
 <!-- HEALTH TIPS -->
@@ -696,39 +717,8 @@
   <p class="section-label">Wisdom from the Clinic</p>
   <h2 class="section-title">Health Tips for a Happy Gut</h2>
   <div class="rule"></div>
-  <p class="tips-intro">Drawn from decades of patient care, these are the principles Dr. Advaitham returns to time and again in his public talks.</p>
-  <div class="tips-grid">
-    <div class="tip-card">
-      <span class="tip-number">01</span>
-      <h3>Eat Mindfully, Eat Slowly</h3>
-      <p>Chewing food thoroughly aids digestion and signals the gut to prepare enzymes properly. Rushed meals are one of the most common causes of bloating and acidity.</p>
-    </div>
-    <div class="tip-card">
-      <span class="tip-number">02</span>
-      <h3>Hydrate — But Wisely</h3>
-      <p>Drink adequate water through the day, but avoid large amounts immediately before or during meals as it dilutes digestive juices. Warm water supports gut motility.</p>
-    </div>
-    <div class="tip-card">
-      <span class="tip-number">03</span>
-      <h3>Fibre is Your Friend</h3>
-      <p>Traditional Indian diets rich in dal, vegetables, and whole grains provide excellent dietary fibre. Fibre prevents constipation, feeds healthy gut bacteria, and reduces cancer risk.</p>
-    </div>
-    <div class="tip-card">
-      <span class="tip-number">04</span>
-      <h3>Never Ignore Persistent Symptoms</h3>
-      <p>Prolonged heartburn, unexplained weight loss, changes in bowel habit, or blood in stool are not to be dismissed. Early evaluation saves lives.</p>
-    </div>
-    <div class="tip-card">
-      <span class="tip-number">05</span>
-      <h3>Limit Ultra-Processed Foods</h3>
-      <p>Packaged snacks, sodas, and fast food disrupt the gut microbiome. A diverse, mostly home-cooked diet is the best medicine for long-term digestive health.</p>
-    </div>
-    <div class="tip-card">
-      <span class="tip-number">06</span>
-      <h3>Stress and the Gut Are Connected</h3>
-      <p>The gut-brain axis is real. Chronic stress worsens IBS, acidity, and ulcers. Yoga, meditation, and adequate sleep are as important as diet for a healthy gut.</p>
-    </div>
-  </div>
+  <p class="tips-intro" id="tipsIntro"></p>
+  <div class="tips-grid" id="tipsGrid"></div>
 </section>
 
 <!-- TALKS -->
@@ -736,51 +726,8 @@
   <p class="section-label">Community Engagement</p>
   <h2 class="section-title">Public Talks & Lectures</h2>
   <div class="rule"></div>
-  <p class="talks-note">Dr. Advaitham regularly speaks at hospitals, schools, community halls, and health camps across the Madurai region. The sample events below are illustrative — please replace with actual talk history.</p>
-
-  <div class="talks-list">
-    <div class="talk-item">
-      <div class="talk-date">2024 — Recent</div>
-      <div>
-        <div class="talk-title">Understanding Gut Health: A Guide for Every Family</div>
-        <div class="talk-venue">Community Health Camp, Madurai</div>
-      </div>
-      <span class="talk-tag">Public Talk</span>
-    </div>
-    <div class="talk-item">
-      <div class="talk-date">2023</div>
-      <div>
-        <div class="talk-title">Liver Disease: Prevention, Awareness & Early Detection</div>
-        <div class="talk-venue">Lions Club Madurai, Health Awareness Week</div>
-      </div>
-      <span class="talk-tag">Guest Lecture</span>
-    </div>
-    <div class="talk-item">
-      <div class="talk-date">2023</div>
-      <div>
-        <div class="talk-title">Eating Right for a Healthy Digestive System</div>
-        <div class="talk-venue">Senior Citizens Forum, Madurai</div>
-      </div>
-      <span class="talk-tag">Workshop</span>
-    </div>
-    <div class="talk-item">
-      <div class="talk-date">2022</div>
-      <div>
-        <div class="talk-title">Colorectal Cancer: Why Screening Matters</div>
-        <div class="talk-venue">Rotary Club of Madurai</div>
-      </div>
-      <span class="talk-tag">Awareness Talk</span>
-    </div>
-    <div class="talk-item">
-      <div class="talk-date">Ongoing</div>
-      <div>
-        <div class="talk-title">Digestive Health for Diabetic Patients</div>
-        <div class="talk-venue">Diabetes Care Centres, Madurai Region</div>
-      </div>
-      <span class="talk-tag">CME / Public</span>
-    </div>
-  </div>
-
+  <p class="talks-note" id="talksNote"></p>
+  <div class="talks-list" id="talksList"></div>
   <p class="talks-cta">✏️ Please update the above with Dr. Advaitham's actual talk history, dates, and venues.</p>
 </section>
 
@@ -800,29 +747,11 @@
       </div>
     </div>
     <div class="contact-detail">
-      <span class="contact-icon">📞</span>
-      <div>
-        <div class="contact-detail-label">Phone</div>
-        <div class="contact-detail-value">+91 [Add number here]</div>
-      </div>
-    </div>
-    <div class="contact-detail">
       <span class="contact-icon">✉️</span>
       <div>
         <div class="contact-detail-label">Email</div>
-        <div class="contact-detail-value">[Add email address here]</div>
+        <div class="contact-detail-value">p.advaitham@gmail.com</div>
       </div>
-    </div>
-    <div class="contact-detail">
-      <span class="contact-icon">🕐</span>
-      <div>
-        <div class="contact-detail-label">Availability for Talks</div>
-        <div class="contact-detail-value">Weekdays & Weekends by arrangement</div>
-      </div>
-    </div>
-    <div class="map-placeholder">
-      <span>🗺️</span>
-      <span>Map / Address can be embedded here</span>
     </div>
   </div>
 
@@ -839,8 +768,9 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-name">Dr. P. Advaitham — Gastroenterologist, Madurai</div>
-  <div class="footer-note">Website designed with ❤️ by the family</div>
+  <div class="footer-note">Website designed and maintained by family — <a href="https://siv19.dev" target="_blank" rel="noopener">siv19.dev</a></div>
 </footer>
 
+<script type="module" src="scripts/app.js"></script>
 </body>
 </html>

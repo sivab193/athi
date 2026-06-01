@@ -1,0 +1,34 @@
+{
+  "expertise": [
+    {
+      "icon": "🔬",
+      "title": "Diagnostic Endoscopy",
+      "description": "Upper GI endoscopy, colonoscopy, and related procedures for accurate diagnosis of digestive conditions."
+    },
+    {
+      "icon": "🫀",
+      "title": "Liver & Hepatology",
+      "description": "Diagnosis and management of hepatitis, fatty liver disease, cirrhosis, and other liver disorders."
+    },
+    {
+      "icon": "🧬",
+      "title": "Inflammatory Bowel Disease",
+      "description": "Comprehensive care for Crohn's disease, ulcerative colitis, and related chronic conditions."
+    },
+    {
+      "icon": "🩺",
+      "title": "Peptic Ulcer Disease",
+      "description": "Treatment of stomach and duodenal ulcers including H. pylori eradication and long-term management."
+    },
+    {
+      "icon": "⚕️",
+      "title": "GERD & Acid Reflux",
+      "description": "Evidence-based management of gastroesophageal reflux and its complications including Barrett's oesophagus."
+    },
+    {
+      "icon": "🌿",
+      "title": "Preventive Gastroenterology",
+      "description": "Screening for colorectal cancer, dietary counselling, and lifestyle guidance for optimal gut health."
+    }
+  ]
+}

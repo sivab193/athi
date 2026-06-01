@@ -1,0 +1,29 @@
+{
+  "intro": "Drawn from decades of patient care, these are the principles Dr. Advaitham returns to time and again in his public talks.",
+  "tips": [
+    {
+      "title": "Eat Mindfully, Eat Slowly",
+      "description": "Chewing food thoroughly aids digestion and signals the gut to prepare enzymes properly. Rushed meals are one of the most common causes of bloating and acidity."
+    },
+    {
+      "title": "Hydrate — But Wisely",
+      "description": "Drink adequate water through the day, but avoid large amounts immediately before or during meals as it dilutes digestive juices. Warm water supports gut motility."
+    },
+    {
+      "title": "Fibre is Your Friend",
+      "description": "Traditional Indian diets rich in dal, vegetables, and whole grains provide excellent dietary fibre. Fibre prevents constipation, feeds healthy gut bacteria, and reduces cancer risk."
+    },
+    {
+      "title": "Never Ignore Persistent Symptoms",
+      "description": "Prolonged heartburn, unexplained weight loss, changes in bowel habit, or blood in stool are not to be dismissed. Early evaluation saves lives."
+    },
+    {
+      "title": "Limit Ultra-Processed Foods",
+      "description": "Packaged snacks, sodas, and fast food disrupt the gut microbiome. A diverse, mostly home-cooked diet is the best medicine for long-term digestive health."
+    },
+    {
+      "title": "Stress and the Gut Are Connected",
+      "description": "The gut-brain axis is real. Chronic stress worsens IBS, acidity, and ulcers. Yoga, meditation, and adequate sleep are as important as diet for a healthy gut."
+    }
+  ]
+}

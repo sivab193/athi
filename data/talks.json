@@ -1,0 +1,36 @@
+{
+  "note": "Dr. Advaitham regularly speaks at hospitals, schools, community halls, and health camps across the Madurai region. The sample events below are illustrative — please replace with actual talk history.",
+  "talks": [
+    {
+      "date": "2024 — Recent",
+      "title": "Understanding Gut Health: A Guide for Every Family",
+      "venue": "Community Health Camp, Madurai",
+      "tag": "Public Talk",
+      "youtubeId": "M7lc1UVf-VE"
+    },
+    {
+      "date": "2023",
+      "title": "Liver Disease: Prevention, Awareness & Early Detection",
+      "venue": "Lions Club Madurai, Health Awareness Week",
+      "tag": "Guest Lecture"
+    },
+    {
+      "date": "2023",
+      "title": "Eating Right for a Healthy Digestive System",
+      "venue": "Senior Citizens Forum, Madurai",
+      "tag": "Workshop"
+    },
+    {
+      "date": "2022",
+      "title": "Colorectal Cancer: Why Screening Matters",
+      "venue": "Rotary Club of Madurai",
+      "tag": "Awareness Talk"
+    },
+    {
+      "date": "Ongoing",
+      "title": "Digestive Health for Diabetic Patients",
+      "venue": "Diabetes Care Centres, Madurai Region",
+      "tag": "CME / Public"
+    }
+  ]
+}

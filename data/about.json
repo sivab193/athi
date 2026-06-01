@@ -1,0 +1,39 @@
+{
+  "education": [
+    {
+      "degree": "M.B.B.S.",
+      "institution": "Madurai Medical College",
+      "year": "1967"
+    },
+    {
+      "degree": "M.D. (Medicine)",
+      "institution": "Madurai Medical College",
+      "year": "1971"
+    },
+    {
+      "degree": "D.M. (Gastroenterology)",
+      "institution": "Post Graduate Institute, Chandigarh",
+      "year": "1980"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Medical Teacher",
+      "duration": "48 years"
+    },
+    {
+      "title": "Professor of Medical Gastroenterology",
+      "duration": "30 years"
+    },
+    {
+      "title": "Postgraduate Examiner (India)",
+      "duration": "18 years"
+    }
+  ],
+  "works": [
+    "Established Super Specialty Department of Medical Gastroenterology at Madurai Medical College and Government Rajaji Hospital in 1984.",
+    "Introduced 'Counseling with No Drugs' as a new form of treatment for functional disorders of the digestive system.",
+    "Led preventive education on digestive disorders and stress management through seminars, TV, and radio programs.",
+    "Served as National President of the Indian Society of Gastroenterology (2000–2001)."
+  ]
+}
