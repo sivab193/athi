@@ -103,6 +103,7 @@ async function init() {
     renderTalks(talksData.note, talksData.talks);
     renderAbout(aboutData);
     initPhilosophyToggle();
+    initHamburger();
   } catch (error) {
     console.error(error);
     const fallback = document.createElement('div');
@@ -123,6 +124,27 @@ function initPhilosophyToggle() {
       copies.forEach(copy => {
         copy.classList.toggle('active', copy.dataset.lang === button.dataset.lang);
       });
+    });
+  });
+}
+
+function initHamburger() {
+  const btn = document.getElementById('hamburgerBtn');
+  const links = document.getElementById('navLinks');
+  if (!btn || !links) return;
+
+  btn.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    btn.classList.toggle('active', isOpen);
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close menu when a link is clicked
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
     });
   });
 }

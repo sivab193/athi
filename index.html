@@ -729,22 +729,115 @@
     font-style: italic;
   }
 
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    width: 44px; height: 44px;
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    z-index: 101;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 2px; transition: all 0.3s ease;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── RESPONSIVE: MOBILE-FIRST OVERRIDES ── */
   @media (max-width: 768px) {
-    section { padding: 70px 5vw; }
-    .hero { grid-template-columns: 1fr; padding: 90px 6vw 50px; }
-    .hero-portrait { display: none; }
-    #about { grid-template-columns: 1fr; }
+    section { padding: 60px 1rem; }
+
+    /* Nav */
+    .hamburger { display: flex; }
+    .nav-links {
+      position: fixed; top: 60px; left: 0; right: 0;
+      background: var(--deep-teal);
+      flex-direction: column; align-items: center;
+      gap: 0; padding: 0;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .nav-links.open {
+      max-height: 420px; padding: 1rem 0;
+    }
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links a {
+      display: block; padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      min-height: 44px;
+      line-height: 44px;
+      padding: 0;
+    }
+    nav { padding: 0 1rem; }
+
+    /* Hero */
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 80px 1rem 40px;
+      min-height: auto;
+      text-align: center;
+    }
+    .hero-portrait {
+      display: flex;
+      order: -1;
+      margin-bottom: 2rem;
+    }
+    .portrait-ring { width: clamp(180px, 55vw, 260px); }
+    .years-float { width: 65px; height: 65px; top: 5%; right: -2%; }
+    .years-float strong { font-size: 1.2rem; }
+    .years-float span { font-size: 0.45rem; }
+    .hero-tagline { margin: 1rem auto 1.5rem; }
+    .hero-badges { justify-content: center; }
+    .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.15em; }
+
+    /* About */
+    #about { grid-template-columns: 1fr; gap: 2rem; }
     .about-detail-section { grid-template-columns: 1fr; }
-    .talk-item { grid-template-columns: 1fr; gap: 0.8rem; }
-    .talk-actions { justify-content: flex-start; }
-    .talk-tag { display: inline-flex; }
-    #contact { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    nav { padding: 0 4vw; }
-    .nav-links { gap: 1rem; }
-    .nav-links a { font-size: 0.72rem; }
+
+    /* Philosophy */
     .philosophy-tab-panel { justify-content: center; }
-    .philosophy-toggle { min-width: 120px; }
+    .philosophy-toggle { min-width: 120px; font-size: 0.88rem; padding: 0.75rem 1rem; }
+    .subsection-title { font-size: 1.15rem; margin: 2rem 0 1rem; }
+
+    /* Tables */
+    .content-wrap { -webkit-overflow-scrolling: touch; }
+    .content-table { min-width: 580px; }
+    .content-table th, .content-table td { padding: 0.7rem 0.6rem; font-size: 0.88rem; }
+
+    /* Expertise */
+    .expertise-grid { grid-template-columns: 1fr; }
+
+    /* Tips */
+    .tips-grid { grid-template-columns: 1fr; }
+
+    /* Talks */
+    .talk-item { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.2rem 1rem; }
+    .talk-actions { justify-content: flex-start; }
+
+    /* Contact */
+    #contact { grid-template-columns: 1fr; gap: 2rem; }
+    .speak-card { margin-top: 0 !important; }
+    .btn-speak { display: block; width: 100%; text-align: center; padding: 0.9rem 1rem; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 1rem; }
+
+    /* Tamil text mobile readability */
+    [data-lang="tamil"] { font-size: 1.05rem; line-height: 2.1; }
+  }
+
+  /* ── TABLET TWEAKS ── */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    section { padding: 80px 4vw; }
+    .hero { padding: 80px 4vw 60px; }
+    #about { grid-template-columns: 1fr 1.4fr; gap: 3vw; }
+    .about-detail-section { grid-template-columns: repeat(2, 1fr); }
+    .expertise-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .tips-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   }
 </style>
 </head>
@@ -753,7 +846,10 @@
 <!-- NAV -->
 <nav>
   <div class="nav-brand">Dr. P. Advaitham</div>
-  <ul class="nav-links">
+  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#profile">Profile</a></li>
     <li><a href="#expertise">Expertise</a></li>
