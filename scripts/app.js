@@ -102,6 +102,7 @@ async function init() {
     renderTips(tipsData.intro, tipsData.tips);
     renderTalks(talksData.note, talksData.talks);
     renderAbout(aboutData);
+    initPhilosophyToggle();
   } catch (error) {
     console.error(error);
     const fallback = document.createElement('div');
@@ -110,6 +111,20 @@ async function init() {
     fallback.textContent = 'Unable to load dynamic content. Please check the JSON files or serve this site from a web server.';
     document.body.prepend(fallback);
   }
+}
+
+function initPhilosophyToggle() {
+  const buttons = document.querySelectorAll('.philosophy-toggle');
+  const copies = document.querySelectorAll('.philosophy-copy');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(btn => btn.classList.toggle('active', btn === button));
+      copies.forEach(copy => {
+        copy.classList.toggle('active', copy.dataset.lang === button.dataset.lang);
+      });
+    });
+  });
 }
 
 init();

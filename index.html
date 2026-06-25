@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dr. P. Advaitham — Gastroenterologist</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f9f4ed;
@@ -19,38 +20,40 @@
     --text-mid: #4a3c2a;
     --text-light: #7a6a54;
     --rule: rgba(26,74,69,0.18);
-  }
+    }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 17px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: var(--deep-teal);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5vw;
-    height: 60px;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
-  }
-  .nav-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--gold-light);
-    letter-spacing: 0.02em;
-  }
-  .nav-links {
-    display: flex; gap: 2rem; list-style: none;
-  }
-  .nav-links a {
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--deep-teal);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 60px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
     color: rgba(255,255,255,0.75);
     text-decoration: none;
     font-size: 0.82rem;
@@ -175,6 +178,12 @@
     gap: 0.5rem;
     overflow: hidden;
   }
+  .portrait-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .portrait-placeholder-icon {
     font-size: 5rem;
     opacity: 0.4;
@@ -237,6 +246,122 @@
     width: 60px; height: 2px;
     background: linear-gradient(90deg, var(--gold), transparent);
     margin-bottom: 2.5rem;
+  }
+  .philosophy-tab-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .philosophy-toggle {
+    border: 1px solid rgba(26,74,69,0.15);
+    background: var(--warm-white);
+    color: var(--deep-teal);
+    padding: 0.95rem 1.2rem;
+    min-width: 150px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+  }
+  .tab-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .tab-copy {
+    display: none;
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-size: 1.01rem;
+  }
+  .tab-copy.active { display: block; }
+  .tamil-text, [data-lang="tamil"] {
+    font-family: 'Tiro Tamil', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    line-height: 1.9;
+  }
+  .content-wrap {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+  .content-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    margin-bottom: 2rem;
+  }
+  .content-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--deep-teal);
+  }
+  .content-table th,
+  .content-table td {
+    border: 1px solid rgba(26,74,69,0.18);
+    padding: 1rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content-table th {
+    background: rgba(26,74,69,0.08);
+    color: var(--deep-teal);
+    font-weight: 600;
+  }
+  .content-table tbody tr:nth-child(even) {
+    background: rgba(249,244,237,0.6);
+  }
+
+  .subsection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--teal);
+    margin: 3rem 0 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+  }
+  [data-lang="tamil"] .subsection-title {
+    font-family: 'Tiro Tamil', serif;
+  }
+  .styled-list {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+  .styled-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-mid);
+  }
+  .styled-list li::before {
+    content: '•';
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .philosophy-toggle.active {
+    background: var(--deep-teal);
+    color: white;
+    border-color: var(--deep-teal);
+  }
+  .philosophy-copy {
+    display: none;
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-size: 1.01rem;
+  }
+  .philosophy-copy.active {
+    display: block;
+  }
+  .philosophy-copy p {
+    margin-bottom: 1.1rem;
   }
 
   /* ── ABOUT ── */
@@ -618,6 +743,8 @@
     nav { padding: 0 4vw; }
     .nav-links { gap: 1rem; }
     .nav-links a { font-size: 0.72rem; }
+    .philosophy-tab-panel { justify-content: center; }
+    .philosophy-toggle { min-width: 120px; }
   }
 </style>
 </head>
@@ -632,6 +759,7 @@
     <li><a href="#expertise">Expertise</a></li>
     <li><a href="#tips">Health Tips</a></li>
     <li><a href="#talks">Talks</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -650,10 +778,9 @@
   <div class="hero-portrait">
     <div class="portrait-ring">
       <div class="portrait-inner">
-        <span class="portrait-placeholder-icon">👨‍⚕️</span>
-        <span class="portrait-placeholder-text">Add Photo Here</span>
+        <img src="images/profile_pic.jpeg" alt="Portrait of Dr. P. Advaitham">
       </div>
-      <span class="portrait-caption">Add a portrait photograph</span>
+      <span class="portrait-caption">Dr. P. Advaitham</span>
       <div class="years-float">
         <strong>50+</strong>
         <span>Years of<br>Service</span>
@@ -682,17 +809,11 @@
     </div>
   </div>
   <div class="about-body">
-    <p>Dr. P. Advaitham is a retired consultant gastroenterologist who served the people of Madurai and the wider Tamil Nadu region with distinction across a distinguished medical career. He was also Professor of Medical Gastroenterology at Sri Ramachandra Medical College, Chennai. A specialist in diseases of the digestive system — from the oesophagus and stomach to the liver, pancreas, and intestines — he is widely respected for his clinical acumen and patient-centred approach.</p>
+    <p>Dr. P. Advaitham is a retired consultant gastroenterologist who served the people of Madurai and the wider Tamil Nadu region with distinction across a career spanning more than five decades. Between 1984 and 2001 he held leadership roles in medical gastroenterology at Madurai Medical College and Government Rajaji Hospital, including Assistant Professor, Head of Department, Professor and Senior Clinical Professor.</p>
 
-
+    <p>His specialisation covers the full spectrum of gastroenterological conditions including acid reflux and GERD, peptic ulcers, inflammatory bowel diseases, liver disorders, irritable bowel syndrome, and gastrointestinal cancers. Through endoscopic procedures and evidence-based medical management, he treated thousands of patients over his long career.</p>
 
     <p>Since retirement, Dr. Advaitham has channelled decades of expertise into community service, delivering talks and health education sessions for patients, students, and public organisations. His aim is simple: to demystify digestive health and empower everyday people to make choices that protect their wellbeing.</p>
-
-    <p>His specialisation spans the full spectrum of gastroenterological conditions including acid reflux and GERD, peptic ulcers, inflammatory bowel diseases, liver disorders, irritable bowel syndrome, and gastrointestinal cancers. Through endoscopic procedures and evidence-based medical management, he treated thousands of patients over his long career.</p>
-
-    <p style="font-style:italic; color: var(--text-light); font-size:0.9rem;">
-      ✏️ <em>Note to family: Please add details such as the hospitals he served, medical college attended, and any honours or affiliations received — this will make the bio richer and more personal.</em>
-    </p>
   </div>
 </section>
 
@@ -702,6 +823,240 @@
   <h2 class="section-title">Education & Experience</h2>
   <div class="rule"></div>
   <div id="aboutDetails"></div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <p class="section-label">Philosophy</p>
+  <h2 class="section-title">Philosophy & Advice in Tamil and English</h2>
+  <div class="rule"></div>
+  <div class="philosophy-tab-panel">
+    <button type="button" class="philosophy-toggle active" data-lang="english">English</button>
+    <button type="button" class="philosophy-toggle" data-lang="tamil">தமிழ்</button>
+  </div>
+  <div class="philosophy-content">
+    <div class="philosophy-copy active" data-lang="english">
+      <h3 class="subsection-title">A Supplication</h3>
+      <p>O All-Pervading One! A Supplication.</p>
+      <p>Grant me the grace to live in this world not for the sake of this body, but to perform selfless service for others; to subdue the five senses, steady the mind, eradicate the ego, realize You, and attain the state of supreme spiritual peace.</p>
+      <p>Bless me with the opportunity and courage to perceive the truth in all things, to speak only the truth, to lead a life of integrity, and to purify my mind, speech, and body.</p>
+      <p>Grant me the grace to perform the duties of this body—not for money, position, personal gain, or even salvation—but solely out of love.</p>
+      <p>Bless me to see You in all living beings and to live without causing any harm—whether by thought, word, or deed—to any life; and to extend love equally to those who love me and those who do not.</p>
+      <p>Help me to live with the understanding that family, wealth, position, fame, and even salvation—though helpful for life in this world—do not truly belong to me, but are merely entrusted to my care.</p>
+      <p>Support me in eradicating all base thoughts from my mind, transforming this body into an instrument that functions according to Your will; enable me to serve You in this world and live among all people with loving humility.</p>
+      <p>Ever bestow upon me the flood of Your grace—essential for experiencing my Prarabdha Karma (destined karma) without attachment and for conducting myself with love in all situations. Please grant the grace to practice Brahmacharya through thought, word, and deed; to cast aside the erroneous notion that the body is the Atma (Self); to realize the Atma within all beings; and to let love for it naturally flourish.</p>
+      <p>Dr. (Capt.) M. Palaniappan, Madurai.</p>
+      <p>22/5/1953</p>
+
+      <h3 class="subsection-title">Advice: Lifestyle and its Manifestations</h3>
+      
+      <div class="content-wrap">
+        <table class="content-table">
+          <caption>Comparison Table &ndash; Section 1</caption>
+          <thead>
+            <tr>
+              <th>Life</th>
+              <th>Unified Life <br> <em>(Selfless / Amalgamated Life)</em></th>
+              <th>Dualistic Life <br> <em>(Selfish Life)</em></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Basis</strong></td>
+              <td>Boundless love</td>
+              <td>Intellect operating within constraints</td>
+            </tr>
+            <tr>
+              <td><strong>Language</strong></td>
+              <td>Silence (Deeply felt/Intuitive)</td>
+              <td>Speech (Emotion-driven)</td>
+            </tr>
+            <tr>
+              <td><strong>State</strong></td>
+              <td>A state of maturity beyond the mind</td>
+              <td>A restless, wandering mind</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-wrap">
+        <table class="content-table">
+          <caption>Comparison Table &ndash; Section 2</caption>
+          <thead>
+            <tr>
+              <th>Outcomes</th>
+              <th>Unified Life</th>
+              <th>Dualistic Life</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Throughout Life</strong></td>
+              <td>Continuous bliss (Endless peace) <br> Happiness/Peace</td>
+              <td>Mental stress, fatigue, yearning, <br> weeping</td>
+            </tr>
+            <tr>
+              <td><strong>Through Inner Sound <br> Through Inner Light</strong></td>
+              <td>Transcendence of the self <br> Denial of the true self</td>
+              <td>Expectation, <br> Yearning</td>
+            </tr>
+            <tr>
+              <td><strong>Four eyes merging <br> Two lives becoming one</strong></td>
+              <td>A singular vision <br> Becoming a single life</td>
+              <td>Excessive speech <br> Intellectual analysis <br> Mental agitation <br> Mental stress</td>
+            </tr>
+            <tr>
+              <td><strong>Triangle of Love</strong></td>
+              <td>Unsolicited love <br> Fearless love <br> Love that is both beginning and end</td>
+              <td>Expectant love <br> Fear-tinged love <br> Love that ends <br> midway along the journey</td>
+            </tr>
+            <tr>
+              <td><strong>Conclusion</strong></td>
+              <td>Fulfillment found in silence</td>
+              <td>A pitiable state resulting from <br> constant talking and arguing <br> throughout one's life</td>
+            </tr>
+            <tr>
+              <td><strong>Ultimate Outcome</strong></td>
+              <td>Complete Surrender <br> Unbound by the norms <br> of human relationships <br> A life of absolute freedom <br> born of detached love</td>
+              <td>Conditional Surrender <br> Bound by the norms <br> of human relationships <br> A life of strategic living <br> driven by possessive, selfish love</td>
+            </tr>
+            <tr>
+              <td><strong>Ultimate Outcome</strong></td>
+              <td>Karma (fruits of past deeds) falls away <br> Bonds of nature are severed <br> A life of absolute freedom <br> is attained</td>
+              <td>Karma persists <br> Bonds of nature persist <br> A life lived through <br> strategic maneuvering</td>
+            </tr>
+            <tr>
+              <td><strong>Aristotle's View</strong></td>
+              <td>A happy life filled with <br> meaning and purpose</td>
+              <td>A happy life devoid of <br> meaning and purpose</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-title">The Non-Dual State of Jivanmukta Liberation</h3>
+      <ul class="styled-list">
+        <li><strong>Complete Self-Renunciation</strong> &ndash; Enjoy the Joy of Renunciation (Experience joy by renouncing worldly pleasures)</li>
+        <li><strong>Rigorous Physical Labor</strong> &ndash; Living like an instrument (of the Divine)</li>
+        <li><strong>Fruits of Labor</strong> &ndash; Dedicated solely to the Divine</li>
+        <li><strong>Transcending Emotions</strong> &ndash; Attaining a state of maturity beyond the mind</li>
+        <li><strong>Inner Intuition</strong> &ndash; The source of power</li>
+        <li><strong>Inner Sound and Light</strong> &ndash; Bestow the capacity for total personality integration</li>
+      </ul>
+    </div>
+    <div class="philosophy-copy" data-lang="tamil">
+      <h3 class="subsection-title">ஓர் விண்ணப்பம்</h3>
+      <p>சர்வ வியாபகா! ஓர் விண்ணப்பம்.</p>
+      <p>இவ்வுடல் தனக்காக இவ்வுலகில் வாழாமல் பிறருக்காக பற்றற்ற தொண்டுகளைச் செய்து, இதன் ஐம்புலன்களை அடக்கி, மனதை ஒருநிலையில் நிறுத்தி, அகங்காரத்தை அழித்து, உம்மை அறிந்து ஆத்ம பரம சாந்தநிலை அடையக் கருணை புரிவீராக.</p>
+      <p>இவ்வுலகில் எல்லாவற்றிலுமுள்ள உண்மையை உணர்ந்து, எப்போதும் வாய்மையைப் பேசி, மெய்மையான முறையில் வாழ்க்கையை நடத்தி, மனம், வாக்கு, காயம் இவைகளை பரிசுத்தமாக்க சந்தர்ப்பங்களையும், தைரியத்தையும் கொடுத்து அருள் புரிவீராக.</p>
+      <p>இவ்வுடல் இதன் கடமைகளை பணத்திற்காகவது, பதவிக்காகவது, நன்மைக்காவது, மோட்சத்திற்காகவது செய்து வாழாமல் அன்பிற்காக மாத்திரம் செய்து வாழும்படி கிருபை புரிவீராக.</p>
+      <p>எல்லா ஜீவர்களிடத்திலும் உம்மை இவ்வுலகுக்குக் காட்டி எவ்வுயிருக்கும், மனத்தினாலும், வாக்கினாலும், சரீரத்தினாலும் எவ்விதத் தீமையும் செய்யாமல் வாழும்படியாகவும், இதனிடத்தில் அன்பாய் இருக்கின்றவர்களிடத்திலும் அன்பாய் இல்லாதவர்களிடத்திலும் இவ்வடிவில் அன்பு செலுத்தி வாழும்படி அருள் புரிவீராக.</p>
+      <p>இவ்வுலக வாழ்க்கைக்கு உதவுகின்ற குடும்பம், செல்வம், பதவி, புகழ், மோட்சம் முதலியவைகள் இதனுடையவைகள் அல்ல என்றும் இதனிடத்தில் அடைக்கலமாக ஒப்புவிக்கப்பட்டவைகள் என்று எண்ணி வாழும்படியாக உதவி புரிவீராக.</p>
+      <p>இதன் மனத்துள் எழும் ஆபாசங்கள் அறவே அழிந்து இவ்வுடல் உமது இஷ்டம் போல் இயங்கும் இயந்திரமாகி இவ்வுலகில் உமது தொண்டாற்றி, அனைவரிடத்திலும் அன்பின் பணிவோடு வாழும் படியாக ஆதரவு அளிப்பீராக.</p>
+      <p>இதன் பிராரத்துவ கருமங்களைப் பற்றின்றி அனுபவித்து வாழ்வதற்கும், எல்லாவிடத்திலும் அன்போடு நடப்பதற்கும் இன்றியமையாதாகிய உமது அருள் பிரவாகத்தை எப்போதும் வருவிப்பீராக.</p>
+      <p>பிரம்மசரியத்தை மனம், வாக்கு, காயம் இவைகளினால் அனுபவித்து தேகமே ஆத்மா என்ற விபரீத உணர்வை விடுத்து, ஆத்மாவே அனைத்துள்ளும் அறிந்து, இதனிடத்தில் அன்பு இயற்கையாக ஓங்கும்படி அனுக்கிரகம் புரிவீராக.</p>
+      <p>Dr.(Capt) M. பழனியப்பன், மதுரை.</p>
+      <p>22/5/1953</p>
+
+      <h3 class="subsection-title">அறிவுரை: வாழ்க்கை முறையும் அதன் வெளிப்பாடுகளும்</h3>
+      
+      <div class="content-wrap">
+        <table class="content-table">
+          <caption>ஒப்பீட்டு அட்டவணை &ndash; பகுதி 1</caption>
+          <thead>
+            <tr>
+              <th>வாழ்க்கை</th>
+              <th>ஒரே நிலை வாழ்வு <br> <em>(SELF LESS (Amalgamated) LIFE / ஏகமயமாக்கப்பட்டது)</em></th>
+              <th>இருநிலை வாழ்வு <br> <em>(SELFISH LIFE)</em></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>அடிப்படை</strong></td>
+              <td>எல்லையற்ற அன்பு</td>
+              <td>கட்டுப்பாட்டுக்குள் இயங்கும் அறிவு</td>
+            </tr>
+            <tr>
+              <td><strong>மொழி</strong></td>
+              <td>மெளனம் (உணர்வுப்பூர்வமானது)</td>
+              <td>பேச்சு (உணர்ச்சிப் பூர்வமானது)</td>
+            </tr>
+            <tr>
+              <td><strong>நிலை</strong></td>
+              <td>மனம் அற்ற பக்குவம்</td>
+              <td>அலை பாயும் மனம்</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-wrap">
+        <table class="content-table">
+          <caption>ஒப்பீட்டு அட்டவணை &ndash; பகுதி 2</caption>
+          <thead>
+            <tr>
+              <th>விளைவுகள்</th>
+              <th>ஒரே நிலை வாழ்வு</th>
+              <th>இருநிலை வாழ்வு</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>வாழ்க்கை முழுவதும்</strong></td>
+              <td>தொடர்ந்து ஆனந்தம் (முடிவு இல்லாத நிம்மதி) <br> மகிழ்ச்சி/அமைதி</td>
+              <td>மன அழுத்தம், சோர்வு, ஏக்கம், <br> அழுகை</td>
+            </tr>
+            <tr>
+              <td><strong>உள் ஒலியால் <br> உள் ஒளியால்</strong></td>
+              <td>மெய் மறத்தல் <br> மெய் மறுத்தல்</td>
+              <td>எதிர்பார்ப்பு, <br> ஏக்கம்</td>
+            </tr>
+            <tr>
+              <td><strong>நான்கு கண்கள் கலந்து <br> இரண்டு உயிர் ஒன்றாகி</strong></td>
+              <td>ஒரே பார்வை <br> ஒரே உயிரானது</td>
+              <td>பல பேச்சு <br> அறிவினால் ஆய்வு <br> மனச் சலனம் <br> மன அழுத்தம்</td>
+            </tr>
+            <tr>
+              <td><strong>அன்பு முக்கோணம்</strong></td>
+              <td>யாசிக்காத அன்பு <br> பயம் அறியா அன்பு <br> முதலும் முடிவுமான அன்பு</td>
+              <td>எதிர்பார்க்கும் அன்பு <br> பயம் கலந்த அன்பு <br> செல்லும் பாதையில் இடையில் <br> முடிவடையும அன்பு</td>
+            </tr>
+            <tr>
+              <td><strong>முடிவு</strong></td>
+              <td>மௌனத்தில கிடைக்கும் மன நிறைவு</td>
+              <td>வாழும் நேரம் எல்லாம் பேசி <br> வாதத்தினால் கிடைக்கும் பரிதாப <br> நிலை</td>
+            </tr>
+            <tr>
+              <td><strong>முடிவான முடிவு <br> (Ultimate outcome)</strong></td>
+              <td>பூரண சரணாகதி <br> மனித உறவின் முறைகளுக்குள் <br> கட்டுப்படாதது <br> பற்று அற்ற அன்பினால் பூரண <br> சுதந்திரம் பெற்ற வாழ்வு</td>
+              <td>கட்டுப்படுத்தப்பட்ட சரணாகதி <br> மனித உறவின் முறைகளுக்குள் <br> கட்டுப்பட்டது <br> பற்றுள்ள சுயநல அன்பினால் <br> வாழும் தந்திர வாழ்வு கிட்டும்</td>
+            </tr>
+            <tr>
+              <td><strong>முடிவான பயன்</strong></td>
+              <td>இருவினைப் பயன் விலகும் <br> இயற்கையின் கட்டுகள் விலகும் <br> பரிபூரண சுதந்திர வாழ்வு <br> அமையும்</td>
+              <td>இருவினைப் பயன் தொடரும் <br> இயற்கையின் கட்டுகள் தொடரும் <br> தந்திரத்தின் துணையுடன் வாழ்வு <br> அமையும்</td>
+            </tr>
+            <tr>
+              <td><strong>அரிஸ்டாடில் கருத்து</strong></td>
+              <td>அர்த்தமும் பயனும் உள்ள <br> சந்தோஷ வாழ்வு அமையும்</td>
+              <td>அர்த்தமற்ற பயனற்ற <br> சந்தோஷ வாழ்வு அமையும்</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-title">இருநிலை அற்ற ஜீவன் முக்தி வாழ்வு</h3>
+      <ul class="styled-list">
+        <li><strong>முற்றிலும் தன்னலம் மறுப்பு</strong> &ndash; Enjoy the Joy of Renunciation (உலக இன்பத்தை துறப்பதின் மூலமாக அனுபவி)</li>
+        <li><strong>கடுமையான உடல் உழைப்பு</strong> &ndash; கருவி போல வாழ்வது</li>
+        <li><strong>உழைப்பின் பயன்</strong> &ndash; ஆண்டவனுக்கே அர்ப்பணம்</li>
+        <li><strong>உணர்ச்சிகளைத் தவிர்க்க</strong> &ndash; மனம் அற்ற பரிபக்குவநிலை அடைதல்</li>
+        <li><strong>உள் உணர்வே</strong> &ndash; சக்தி</li>
+        <li><strong>உள் ஒலியும் ஒளியுமே</strong> &ndash; முழு ஆளுமைத் திறன் கொடுக்கும்.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- EXPERTISE -->
@@ -760,7 +1115,7 @@
       <h3>Invite Dr. Advaitham to Speak</h3>
       <p>Dr. Advaitham is available to deliver talks on digestive health, preventive gastroenterology, liver wellness, and healthy eating for hospitals, schools, corporate wellness programmes, senior centres, and community organisations.</p>
       <p>Topics are tailored to the audience — from technical CME sessions for medical professionals to accessible talks for the general public in Tamil or English.</p>
-      <a href="mailto:advaitham@example.com" class="btn-speak">Send an Invitation</a>
+      <a href="mailto:p.advaitham@gmail.com?subject=Invitation%20to%20Speak&body=Dear%20Dr.%20Advaitham%2C%0A%0AWe%20would%20like%20to%20invite%20you%20to%20speak%20at%20our%20upcoming%20event.%0A%0AEvent%20Details%3A%0A-%20Date%3A%20%5BInsert%20Date%5D%0A-%20Location%3A%20%5BInsert%20Location%5D%0A-%20Topic%3A%20%5BInsert%20Topic%5D%0A%0APlease%20let%20us%20know%20if%20you%20would%20be%20available.%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" class="btn-speak">Send an Invitation</a>
     </div>
   </div>
 </section>
