@@ -119,7 +119,11 @@ function initPhilosophyToggle() {
 
   buttons.forEach(button => {
     button.addEventListener('click', () => {
-      buttons.forEach(btn => btn.classList.toggle('active', btn === button));
+      buttons.forEach(btn => {
+        const isActive = btn === button;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
       copies.forEach(copy => {
         copy.classList.toggle('active', copy.dataset.lang === button.dataset.lang);
       });

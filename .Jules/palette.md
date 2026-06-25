@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Tab Accessibility
+**Learning:** Custom interactive elements like CSS-only or JS-toggled tabs are completely invisible to screen readers without explicit ARIA roles. While visual users see "active" states through classes, assistive technologies need `role="tab"`, `role="tablist"`, `role="tabpanel"`, and dynamic `aria-selected` attributes to understand the interaction model.
+**Action:** Always ensure that custom interactive components map to standard ARIA patterns. When toggling visual active classes in JS, ensure the corresponding `aria-selected` or `aria-expanded` attributes are toggled as well.
