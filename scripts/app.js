@@ -89,19 +89,15 @@ async function renderAbout(about) {
 
 async function init() {
   try {
-    const [heroData, expertiseData, tipsData, talksData, aboutData] = await Promise.all([
-      loadJson('data/hero-badges.json'),
-      loadJson('data/expertise.json'),
-      loadJson('data/tips.json'),
-      loadJson('data/talks.json'),
-      loadJson('data/about.json'),
+    // ⚡ Bolt: Bind renders directly to individual fetch promises instead of waiting for all requests to finish. This allows each section to render immediately as its data arrives.
+    await Promise.all([
+      loadJson('data/hero-badges.json').then(data => renderHeroBadges(data.badges)),
+      loadJson('data/expertise.json').then(data => renderExpertise(data.expertise)),
+      loadJson('data/tips.json').then(data => renderTips(data.intro, data.tips)),
+      loadJson('data/talks.json').then(data => renderTalks(data.note, data.talks)),
+      loadJson('data/about.json').then(data => renderAbout(data)),
     ]);
 
-    renderHeroBadges(heroData.badges);
-    renderExpertise(expertiseData.expertise);
-    renderTips(tipsData.intro, tipsData.tips);
-    renderTalks(talksData.note, talksData.talks);
-    renderAbout(aboutData);
     initPhilosophyToggle();
     initHamburger();
   } catch (error) {
