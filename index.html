@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dr. P. Advaitham — Gastroenterologist</title>
+<!-- ⚡ Bolt: Preload LCP image to prioritize it in network request queue -->
+<link rel="preload" href="images/profile_pic.jpeg" as="image">
+<!-- ⚡ Bolt: Preload critical dynamic JSON data to avoid network waterfall from app.js -->
+<link rel="preload" href="data/hero-badges.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/expertise.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/tips.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/talks.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/about.json" as="fetch" crossorigin="anonymous">
+
 <!-- ⚡ Bolt: Preconnect to font domains to reduce DNS/TCP/TLS connection time -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
