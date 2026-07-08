@@ -1,3 +1,3 @@
-## 2026-06-25 - LCP Optimization for Static Sites
-**Learning:** For static sites with prominent hero images that act as the LCP element, explicitly adding `fetchpriority="high"` to the `<img>` tag is a crucial optimization because modern browsers don't always naturally prioritize images loaded inside deeply nested or lower-priority containers. Similarly, establishing early connections to external font domains using `preconnect` is essential when using CSS-imported fonts.
-**Action:** Always check the LCP image on static hero pages and verify if `fetchpriority="high"` and external resource `preconnect` are implemented.
+## 2026-07-08 - [Incremental Rendering Optimization]
+**Learning:** In vanilla JS setups fetching multiple independent JSON files via `Promise.all` and then rendering them together artificially delays the rendering of the faster endpoints.
+**Action:** Chain `.then()` onto individual `fetch` promises inside `Promise.all` so components render as soon as their data is available, while still catching errors if any fetch fails.
