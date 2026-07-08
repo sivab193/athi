@@ -250,6 +250,12 @@
     background: linear-gradient(90deg, var(--gold), transparent);
     margin-bottom: 2.5rem;
   }
+  /* ── ACCESSIBILITY & FOCUS ── */
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
   .philosophy-tab-panel {
     display: flex;
     flex-wrap: wrap;
@@ -930,12 +936,12 @@
   <p class="section-label">Philosophy</p>
   <h2 class="section-title">Philosophy & Advice in Tamil and English</h2>
   <div class="rule"></div>
-  <div class="philosophy-tab-panel">
-    <button type="button" class="philosophy-toggle active" data-lang="english">English</button>
-    <button type="button" class="philosophy-toggle" data-lang="tamil">தமிழ்</button>
+  <div class="philosophy-tab-panel" role="tablist" aria-label="Philosophy Languages">
+    <button type="button" id="tab-english" role="tab" aria-selected="true" aria-controls="panel-english" class="philosophy-toggle active" data-lang="english">English</button>
+    <button type="button" id="tab-tamil" role="tab" aria-selected="false" aria-controls="panel-tamil" class="philosophy-toggle" data-lang="tamil">தமிழ்</button>
   </div>
   <div class="philosophy-content">
-    <div class="philosophy-copy active" data-lang="english">
+    <div id="panel-english" role="tabpanel" aria-labelledby="tab-english" class="philosophy-copy active" data-lang="english">
       <h3 class="subsection-title">A Supplication</h3>
       <p>O All-Pervading One! A Supplication.</p>
       <p>Grant me the grace to live in this world not for the sake of this body, but to perform selfless service for others; to subdue the five senses, steady the mind, eradicate the ego, realize You, and attain the state of supreme spiritual peace.</p>
@@ -1045,7 +1051,7 @@
         <li><strong>Inner Sound and Light</strong> &ndash; Bestow the capacity for total personality integration</li>
       </ul>
     </div>
-    <div class="philosophy-copy" data-lang="tamil">
+    <div id="panel-tamil" role="tabpanel" aria-labelledby="tab-tamil" class="philosophy-copy" data-lang="tamil">
       <h3 class="subsection-title">ஓர் விண்ணப்பம்</h3>
       <p>சர்வ வியாபகா! ஓர் விண்ணப்பம்.</p>
       <p>இவ்வுடல் தனக்காக இவ்வுலகில் வாழாமல் பிறருக்காக பற்றற்ற தொண்டுகளைச் செய்து, இதன் ஐம்புலன்களை அடக்கி, மனதை ஒருநிலையில் நிறுத்தி, அகங்காரத்தை அழித்து, உம்மை அறிந்து ஆத்ம பரம சாந்தநிலை அடையக் கருணை புரிவீராக.</p>
