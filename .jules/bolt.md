@@ -1,3 +1,6 @@
 ## 2026-06-25 - LCP Optimization for Static Sites
 **Learning:** For static sites with prominent hero images that act as the LCP element, explicitly adding `fetchpriority="high"` to the `<img>` tag is a crucial optimization because modern browsers don't always naturally prioritize images loaded inside deeply nested or lower-priority containers. Similarly, establishing early connections to external font domains using `preconnect` is essential when using CSS-imported fonts.
 **Action:** Always check the LCP image on static hero pages and verify if `fetchpriority="high"` and external resource `preconnect` are implemented.
+## 2024-07-01 - Avoid Network Waterfall for Dynamic Content
+**Learning:** In vanilla JS single-page apps without bundlers, fetching dynamic content (like JSON) via `app.js` creates a sequential request waterfall: HTML loads, then `app.js` loads, and *only then* does `app.js` request the JSON data. This delays time-to-interactive and time-to-content.
+**Action:** Proactively preload known required JSON dependencies using `<link rel="preload" as="fetch" crossorigin="anonymous">` in the HTML head. This allows the browser to initiate data fetches concurrently with JavaScript execution, significantly improving load times. Applying the same concept to the LCP image (`as="image"`) further accelerates visual readiness.
