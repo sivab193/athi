@@ -87,23 +87,28 @@ async function renderAbout(about) {
   `;
 }
 
+// ⚡ Bolt: Start fetching data immediately upon script load to reduce waterfall
+const dataFetchPromise = Promise.all([
+  loadJson('data/hero-badges.json'),
+  loadJson('data/expertise.json'),
+  loadJson('data/tips.json'),
+  loadJson('data/talks.json'),
+  loadJson('data/about.json'),
+]);
+
 async function init() {
+  // ⚡ Bolt: Initialize static UI immediately so it's interactive before data loads (improves TTI)
+  initPhilosophyToggle();
+  initHamburger();
+
   try {
-    const [heroData, expertiseData, tipsData, talksData, aboutData] = await Promise.all([
-      loadJson('data/hero-badges.json'),
-      loadJson('data/expertise.json'),
-      loadJson('data/tips.json'),
-      loadJson('data/talks.json'),
-      loadJson('data/about.json'),
-    ]);
+    const [heroData, expertiseData, tipsData, talksData, aboutData] = await dataFetchPromise;
 
     renderHeroBadges(heroData.badges);
     renderExpertise(expertiseData.expertise);
     renderTips(tipsData.intro, tipsData.tips);
     renderTalks(talksData.note, talksData.talks);
     renderAbout(aboutData);
-    initPhilosophyToggle();
-    initHamburger();
   } catch (error) {
     console.error(error);
     const fallback = document.createElement('div');
