@@ -88,30 +88,30 @@ async function renderAbout(about) {
 }
 
 async function init() {
-  try {
-    const [heroData, expertiseData, tipsData, talksData, aboutData] = await Promise.all([
-      loadJson('data/hero-badges.json'),
-      loadJson('data/expertise.json'),
-      loadJson('data/tips.json'),
-      loadJson('data/talks.json'),
-      loadJson('data/about.json'),
-    ]);
+  // ⚡ Bolt: Initialize static UI interactions immediately (don't wait for network)
+  initPhilosophyToggle();
+  initHamburger();
 
-    renderHeroBadges(heroData.badges);
-    renderExpertise(expertiseData.expertise);
-    renderTips(tipsData.intro, tipsData.tips);
-    renderTalks(talksData.note, talksData.talks);
-    renderAbout(aboutData);
-    initPhilosophyToggle();
-    initHamburger();
-  } catch (error) {
+  let hasError = false;
+  const handleError = (error) => {
     console.error(error);
-    const fallback = document.createElement('div');
-    fallback.style.margin = '2rem';
-    fallback.style.color = '#b8852a';
-    fallback.textContent = 'Unable to load dynamic content. Please check the JSON files or serve this site from a web server.';
-    document.body.prepend(fallback);
-  }
+    if (!hasError) {
+      hasError = true;
+      const fallback = document.createElement('div');
+      fallback.style.margin = '2rem';
+      fallback.style.color = '#b8852a';
+      fallback.textContent = 'Unable to load some dynamic content. Please check the JSON files or serve this site from a web server.';
+      document.body.prepend(fallback);
+    }
+  };
+
+  // ⚡ Bolt: Load sections independently so they render as soon as data arrives (Progressive rendering)
+  // rather than waiting for the slowest request via Promise.all
+  loadJson('data/hero-badges.json').then(data => renderHeroBadges(data.badges)).catch(handleError);
+  loadJson('data/expertise.json').then(data => renderExpertise(data.expertise)).catch(handleError);
+  loadJson('data/tips.json').then(data => renderTips(data.intro, data.tips)).catch(handleError);
+  loadJson('data/talks.json').then(data => renderTalks(data.note, data.talks)).catch(handleError);
+  loadJson('data/about.json').then(data => renderAbout(data)).catch(handleError);
 }
 
 function initPhilosophyToggle() {
