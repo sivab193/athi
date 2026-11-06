@@ -1,7 +1,15 @@
 async function loadJson(path) {
+  // ⚡ Bolt: Cache JSON fetch results in sessionStorage to avoid redundant network requests during navigation
+  const cached = sessionStorage.getItem(path);
+  if (cached) {
+    return JSON.parse(cached);
+  }
+
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Failed to load ${path}`);
-  return response.json();
+  const data = await response.json();
+  sessionStorage.setItem(path, JSON.stringify(data));
+  return data;
 }
 
 function renderHeroBadges(badges) {
